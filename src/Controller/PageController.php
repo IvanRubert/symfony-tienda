@@ -5,15 +5,23 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Service\ProductService;
 
 class PageController extends AbstractController
 {
+    private $productsService;
+    public function __construct(ProductService $productsService)
+    {
+        $this->productsService = $productsService;
+    }
+        
     #[Route('/', name: 'index')]
     public function index(): Response
     {
-        return $this->render('page/index.html.twig', []);
+        $products = $this->productsService->getProducts();
+        return $this->render('page/index.html.twig', compact('products'));
     }
-    
+
     #[Route('/about', name: 'about')]
     public function about(): Response
     {
